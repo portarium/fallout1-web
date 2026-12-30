@@ -3,6 +3,7 @@
 #include <limits.h>
 #include <stdlib.h>
 
+#include <cstdlib>
 #include <random>
 
 #include "game/scripts.h"

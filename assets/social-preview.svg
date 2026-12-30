@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+<defs>
+  <radialGradient id="bg" cx="26%" cy="50%" r="85%"><stop offset="0" stop-color="#21180d"/><stop offset=".6" stop-color="#0e0a06"/><stop offset="1" stop-color="#030402"/></radialGradient>
+  <radialGradient id="screen" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#3a2408"/><stop offset=".8" stop-color="#1a0f03"/><stop offset="1" stop-color="#080401"/></radialGradient>
+  <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b6a5c"/><stop offset=".5" stop-color="#3b3a31"/><stop offset="1" stop-color="#1c1b16"/></linearGradient>
+  <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f0ff"/><stop offset="1" stop-color="#7fb2d6"/></linearGradient>
+  <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<!-- CRT monitor -->
+<rect x="64" y="84" width="532" height="472" rx="34" fill="url(#bezel)" stroke="#0c0c09" stroke-width="4"/>
+<rect x="96" y="116" width="468" height="408" rx="26" fill="url(#screen)"/>
+<text x="128" y="170" fill="#ffb43c" font-size="20" font-family="Menlo, monospace" filter="url(#glow)">&gt; BOOT FALLOUT-CE.WASM</text>
+<text x="128" y="204" fill="#ffb43c" font-size="20" font-family="Menlo, monospace" filter="url(#glow)">&gt; MOUNT MASTER.DAT ..... OK</text>
+<text x="128" y="238" fill="#ffb43c" font-size="20" font-family="Menlo, monospace" filter="url(#glow)">&gt; MOUNT CRITTER.DAT .... OK</text>
+<text x="128" y="272" fill="#ffb43c" font-size="20" font-family="Menlo, monospace" filter="url(#glow)">&gt; RESTORE SAVEGAME ..... OK</text>
+<text x="128" y="306" fill="#ffb43c" font-size="20" font-family="Menlo, monospace" filter="url(#glow)">&gt; WELCOME BACK, WANDERER</text>
+<rect x="128" y="322" width="14" height="22" fill="#ffb43c" filter="url(#glow)"/>
+<g opacity=".85"><circle cx="470" cy="450" r="12.1" fill="#ffb43c"/>
+<path d="M459.0,430.9 L444.0,405.0 A52,52 0 0,1 496.0,405.0 L481.0,430.9 A22,22 0 0,0 459.0,430.9 Z" fill="#ffb43c"/>
+<path d="M492.0,450.0 L522.0,450.0 A52,52 0 0,1 496.0,495.0 L481.0,469.1 A22,22 0 0,0 492.0,450.0 Z" fill="#ffb43c"/>
+<path d="M459.0,469.1 L444.0,495.0 A52,52 0 0,1 418.0,450.0 L448.0,450.0 A22,22 0 0,0 459.0,469.1 Z" fill="#ffb43c"/></g>
+<rect x="96" y="120" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="124" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="128" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="132" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="136" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="140" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="144" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="148" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="152" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="156" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="160" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="164" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="168" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="172" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="176" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="180" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="184" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="188" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="192" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="196" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="200" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="204" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="208" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="212" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="216" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="220" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="224" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="228" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="232" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="236" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="240" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="244" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="248" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="252" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="256" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="260" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="264" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="268" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="272" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="276" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="280" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="284" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="288" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="292" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="296" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="300" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="304" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="308" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="312" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="316" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="320" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="324" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="328" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="332" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="336" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="340" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="344" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="348" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="352" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="356" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="360" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="364" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="368" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="372" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="376" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="380" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="384" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="388" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="392" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="396" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="400" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="404" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="408" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="412" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="416" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="420" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="424" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="428" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="432" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="436" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="440" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="444" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="448" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="452" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="456" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="460" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="464" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="468" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="472" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="476" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="480" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="484" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="488" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="492" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="496" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="500" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="504" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="508" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="512" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="516" width="468" height="1.5" fill="#000" opacity=".28"/>
+<rect x="96" y="116" width="468" height="408" rx="26" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="6"/>
+<circle cx="560" cy="540" r="6" fill="#ff5a3c"/>
+<!-- text -->
+<g font-family="Georgia, 'Times New Roman', serif">
+  <text x="660" y="178" fill="#ffb43c" font-size="24" letter-spacing="6" font-family="Menlo, monospace">UNOFFICIAL WEB PORT</text>
+  <text x="656" y="282" fill="url(#amber)" font-size="108" font-weight="bold" letter-spacing="1">Fallout</text>
+  <text x="660" y="340" fill="#e9e3c9" font-size="38" font-style="italic">in your browser</text>
+  <line x1="660" y1="380" x2="1190" y2="380" stroke="#6b5534" stroke-width="1.5"/>
+  <text x="660" y="422" fill="#c7c0a2" font-size="24">The Fallout: Community Edition engine,</text>
+  <text x="660" y="456" fill="#c7c0a2" font-size="24">compiled to WebAssembly.</text>
+  <text x="660" y="490" fill="#c7c0a2" font-size="24">Bring your own GOG, Steam or Epic game files.</text>
+  <text x="660" y="560" fill="#8f7f62" font-size="21" font-family="Menlo, monospace">portarium/fallout1-web</text>
+  <text x="1190" y="560" fill="#8f7f62" font-size="21" text-anchor="end">Emscripten · SDL2</text>
+</g>
+</svg>

@@ -48,6 +48,7 @@
 #include "plib/gnw/memory.h"
 #include "plib/gnw/svga.h"
 #include "plib/gnw/text.h"
+#include "web.h"
 
 namespace fallout {
 
@@ -1581,6 +1582,8 @@ static int SaveSlot()
     }
 
     gsound_background_unpause();
+
+    webPersistStorage();
 
     return 0;
 }

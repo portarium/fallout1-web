@@ -11,6 +11,7 @@
 #include "game/main.h"
 #include "plib/gnw/gnw.h"
 #include "plib/gnw/svga.h"
+#include "web.h"
 
 #if __APPLE__ && TARGET_OS_IOS
 #include "platform/ios/paths.h"
@@ -58,6 +59,11 @@ int main(int argc, char* argv[])
     chdir(SDL_AndroidGetExternalStoragePath());
 #endif
 
+#ifdef __EMSCRIPTEN__
+    // Populated by `web/adapter.ts` before `main` is called.
+    chdir("/game");
+#endif
+
     SDL_ShowCursor(SDL_DISABLE);
 
     GNW95_isActive = true;
@@ -67,10 +73,24 @@ int main(int argc, char* argv[])
     CloseHandle(GNW95_mutex);
 #endif
 
+    webNotifyQuit();
+
     return rc;
 }
 
 } // namespace fallout
+
+#ifdef __EMSCRIPTEN__
+extern "C" void __real_exit(int status);
+
+// CE: The game quits with `exit` from several places (window close, fatal
+// errors). The web build links with `--wrap=exit` so all of them end up here.
+extern "C" void __wrap_exit(int status)
+{
+    fallout::webNotifyQuit();
+    __real_exit(status);
+}
+#endif
 
 int main(int argc, char* argv[])
 {

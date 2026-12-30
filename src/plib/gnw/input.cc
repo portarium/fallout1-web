@@ -3,6 +3,10 @@
 #include <limits.h>
 #include <stdio.h>
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 #include "audio_engine.h"
 #include "platform_compat.h"
 #include "plib/color/color.h"
@@ -1084,6 +1088,13 @@ void GNW95_process_message()
     // We need to process event loop even if program is not active or keyboard
     // is disabled, because if we ignore it, we'll never be able to reactivate
     // it again.
+
+#ifdef __EMSCRIPTEN__
+    // CE: The game runs many blocking loops (main loop, menus, dialogs). In
+    // the browser give control back here so it can present the canvas, play
+    // audio and deliver input events (requires ASYNCIFY).
+    emscripten_sleep(0);
+#endif
 
     KeyboardData keyboardData;
     SDL_Event e;

@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "platform_compat.h"
+#include "web.h"
 
 namespace fallout {
 
@@ -154,6 +155,8 @@ bool gconfig_save()
     if (!config_save(&game_config, gconfig_file_name, false)) {
         return false;
     }
+
+    webPersistStorage();
 
     return true;
 }

@@ -268,6 +268,7 @@ target_sources(${EXECUTABLE_NAME} PUBLIC
     "src/platform_compat.h"
     "src/pointer_registry.cc"
     "src/pointer_registry.h"
+    "src/web.h"
     "src/plib/gnw/touch.cc"
     "src/plib/gnw/touch.h"
 )
@@ -345,10 +346,36 @@ if(APPLE)
     set(MACOSX_BUNDLE_BUNDLE_VERSION "1.0.0")
 endif()
 
-if((NOT ${CMAKE_SYSTEM_NAME} MATCHES "Linux") AND (NOT ${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD") AND (NOT ${CMAKE_SYSTEM_NAME} MATCHES "OpenBSD"))
+if(EMSCRIPTEN)
+    # SDL2 comes from Emscripten's ports.
+    target_compile_options(${EXECUTABLE_NAME} PRIVATE "-sUSE_SDL=2")
+    target_link_options(${EXECUTABLE_NAME} PRIVATE "-sUSE_SDL=2")
+    set(SDL2_LIBRARIES "")
+elseif((NOT ${CMAKE_SYSTEM_NAME} MATCHES "Linux") AND (NOT ${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD") AND (NOT ${CMAKE_SYSTEM_NAME} MATCHES "OpenBSD"))
     add_subdirectory("third_party/sdl2")
 else()
     find_package(SDL2)
+endif()
+
+if(EMSCRIPTEN)
+    set_target_properties(${EXECUTABLE_NAME} PROPERTIES OUTPUT_NAME "engine" SUFFIX ".mjs")
+    target_link_options(${EXECUTABLE_NAME} PRIVATE
+        "-sMODULARIZE"
+        "-sEXPORT_ES6"
+        "-sENVIRONMENT=web"
+        "-sASYNCIFY"
+        "-sASYNCIFY_STACK_SIZE=1048576"
+        "-sSTACK_SIZE=8388608"
+        "-sALLOW_MEMORY_GROWTH"
+        "-sINITIAL_MEMORY=134217728"
+        "-sMAXIMUM_MEMORY=2147483648"
+        "-sINVOKE_RUN=0"
+        "-sEXIT_RUNTIME=0"
+        "-sFORCE_FILESYSTEM"
+        "-sEXPORTED_RUNTIME_METHODS=FS,IDBFS,callMain"
+        "-lidbfs.js"
+        "-Wl,--wrap=exit"
+    )
 endif()
 
 add_subdirectory("third_party/adecode")

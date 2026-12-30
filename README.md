@@ -1,3 +1,47 @@
+# fallout1-web
+
+<p align="center">
+  <strong><a href="https://portarium.github.io/fallout1-web/">Play in your browser</a></strong> ·
+  <a href="#web-experimental">Web build notes</a> ·
+  <a href="https://github.com/alexbatalov/fallout1-ce">Upstream</a>
+</p>
+
+<p align="center">
+  <a href="https://portarium.github.io/fallout1-web/"><img src="assets/social-preview.png" alt="Dialogue with a wasteland trader in Fallout, shown in a browser window beside the Portarium logo." width="800"></a><br>
+  <sub>1997 · RPG · Fallout Community Edition · Fallout installation folder</sub>
+</p>
+
+fallout1-web is a fork of [Fallout Community Edition](https://github.com/alexbatalov/fallout1-ce)
+that runs in the browser: the same engine with SDL2, compiled to WebAssembly with Emscripten.
+It is a modified version of the original software, not affiliated with its author or with the
+owners of Fallout.
+
+You still need the files from your own copy of the game (GOG, Steam or Epic). The launcher takes your
+`Fallout` folder and keeps the game files, your saves and settings in the browser. Nothing is uploaded.
+
+What the web version adds:
+
+- a launcher: game folder import, resolution and pixel doubling (written to `f1_res.ini`)
+- saves and `fallout.cfg` kept in IndexedDB, export and import of saves as ZIP (desktop `SAVEGAME` slots work too)
+- Exit in the main menu returns to the launcher
+- `make` targets for building and serving it (`make web-serve`), and a GitHub Pages deployment
+
+Movies and music play: the engine decodes MVE and ACM itself. The mouse is captured on the first click
+(Esc releases it). Not there yet: touch controls. The game files take several hundred MB of browser storage
+and memory.
+
+Building it needs Emscripten, Git, Node 24 and npm. The first build fetches [Portarium Web Launcher](https://github.com/portarium/web-launcher) from main.
+
+    make web          # package into out/dist/web/
+    make web-serve    # serve it on http://localhost:8000/
+    make web-dist     # the files to publish, in out/dist/web/
+
+The rest of this file is the upstream documentation, which still applies to the desktop builds.
+
+Generative AI was used to write the web version.
+
+---
+
 # Fallout Community Edition
 
 Fallout Community Edition is a fully working re-implementation of Fallout, with the same original gameplay, engine bugfixes, and some quality of life improvements, that works (mostly) hassle-free on multiple platforms.
@@ -79,6 +123,32 @@ $ mv app /Applications/Fallout
 - Run the game once. You'll see error message saying "Could not find the master datafile...". This step is needed for iOS to expose the game via File Sharing feature.
 
 - Use Finder (macOS Catalina and later) or iTunes (Windows and macOS Mojave or earlier) to copy `master.dat`, `critter.dat`, and `data` folder to "Fallout" app ([how-to](https://support.apple.com/HT210598)). Watch for file names - keep (or make) them lowercased (see [Configuration](#configuration)).
+
+### Web (experimental)
+
+Run `make web-serve` with Emscripten, Node 24, Git and npm installed.
+`make web-build` builds the engine alone. `make web-dist` type-checks the
+adapter and packages a standalone site in `out/dist/web`. Set
+`LAUNCHER_DIR` to a local launcher checkout for development. The default
+checkout is cached in `out/web-launcher`. Update it with
+`git -C out/web-launcher pull --ff-only`.
+
+With the server running and Chrome installed, run `node web/smoke.mjs`
+to check the legacy installation, settings, IDBFS persistence and ZIP exchange
+using synthetic files in a fresh profile. To verify the actual SDL renderer at
+2× pixel density, run `FALLOUT_DIR="/path/to/Fallout" node web/render.mjs`.
+This test switches the browser offline before selecting game files.
+
+Open `http://localhost:8000/` and choose your `Fallout` folder. The game files are copied into the browser's private storage once (OPFS), saved games and `fallout.cfg` are kept in IndexedDB. Exit in the main menu returns to the launcher page.
+
+The launcher also has:
+
+- Settings include resolution and pixel doubling. Fit scales the original 640×480 image to fill the browser window while preserving its aspect ratio. Move the pointer to the top edge or press Shift+Tab to reveal the controls. Smaller presets keep a thin frame with the build version underneath. The controls appear on demand in both modes. Only presets that fit the current window are listed. Fixed resolutions allow a larger game world with the original menu centered. They are remembered by the browser and written to `f1_res.ini` (always windowed) before the game starts.
+- Saved games: export to a `.zip` and import from a `.zip` (from Export, or of a desktop `SAVEGAME` folder). Saves found in the chosen game folder can also be imported after confirmation. A save whose slot is taken moves to a free slot of the ten.
+
+The previous launcher’s OPFS installation, IDBFS slots and configuration remain accessible on the same origin. Export saves before changing browser profiles or moving to a different site. The cover is the [gallery screenshot](https://github.com/ai-pavel/ai-pavel.github.io#screenshot-credits).
+
+This fork's CI only builds and publishes the web version ([`pages.yml`](.github/workflows/pages.yml)); see upstream for the desktop and mobile builds.
 
 ## Configuration
 

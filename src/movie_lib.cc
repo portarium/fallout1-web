@@ -9,6 +9,10 @@
 #include <stdio.h>
 #include <string.h>
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#endif
+
 #include "audio_engine.h"
 #include "platform_compat.h"
 
@@ -1299,6 +1303,12 @@ static void _MVE_sndSync()
             break;
         }
         v0 = true;
+
+#ifdef __EMSCRIPTEN__
+        // CE: The sound buffer only advances when the browser gets control,
+        // without yielding this loop would never end.
+        emscripten_sleep(1);
+#endif
     }
 
     if (dword_6B3660 != dword_6B3AE4) {

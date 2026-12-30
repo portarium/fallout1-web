@@ -1,0 +1,12 @@
+{
+  "title": "Fallout",
+  "year": 1997,
+  "genre": "RPG",
+  "engine": "Fallout Community Edition",
+  "launcher": "./",
+  "game_files": "Fallout installation folder",
+  "screenshot": "fallout.webp",
+  "screenshot_alt": "Dialogue in the wasteland",
+  "description": "Play Fallout in your browser using your original game files.",
+  "image_alt": "Dialogue with a wasteland trader in Fallout, shown in a browser window beside the Portarium logo."
+}
